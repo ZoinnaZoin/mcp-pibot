@@ -1,0 +1,16 @@
+[project]
+name = "mcp-pibot"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Geoffrey Camerol",email = "212341350+ZoinnaZoin@users.noreply.github.com"}
+]
+requires-python = "^3.10"
+dependencies = [
+    "mcp[cli] (>=1.26.0,<2.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

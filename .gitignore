@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+dist/
+*.egg-info/
+/tmp/
+.ruff_cache/
+
+# Image de secours locale (simulation)
+captures/
