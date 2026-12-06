@@ -53,12 +53,6 @@ class MotorController:
         time.sleep(duration)
         self.emergency_stop()
         return f"Avancé pendant {duration} secondes."
-        # TODO: Activer les GPIO de marche avant
-        # TODO: Attendre `duration` secondes
-        # TODO: Arrêter les moteurs
-        # TODO: Retourner un message de confirmation
-
-
 
     def backward(self, duration: float = 1.0) -> str:
         """Fait reculer le robot pendant `duration` secondes."""
@@ -72,7 +66,7 @@ class MotorController:
 
     def turn_left(self, duration: float = 0.5) -> str:
         """Fait tourner le robot à gauche."""
-        # Indice : un moteur en avant, l'autre en arrière (ou arrêté)
+        # Rotation sur place : roue gauche en arrière, roue droite en avant
         self.pi.write(self.left_fwd, 0)
         self.pi.write(self.left_bwd, 1)
         self.pi.write(self.right_fwd, 1)
@@ -100,5 +94,5 @@ class MotorController:
 
     def cleanup(self):
         """Libère les ressources pigpio."""
-        self.stop()
+        self.emergency_stop()
         self.pi.stop()
